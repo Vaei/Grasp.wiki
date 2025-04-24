@@ -2,8 +2,8 @@
 
 TODO
 
-subclass UGraspData, add ability set, input mapping
+subclass UGraspData, add ability set props, input mapping props
 
-override UGraspData::GetGraspAbility() to return from ability set -- must never change during runtime, is a key, system cannot handle the key changing -- if must do this, endalltargetingrequests(), clearallgrantedgameplayabilities(true, true), then initializegrasp(asc) again
+override UGraspComponent::GetGraspAbility() to return from ability set -- ability is a key that must never change during runtime, system cannot handle the key changing -- if must do this, endalltargetingrequests(), clearallgrantedgameplayabilities(true, true), then initializegrasp(asc) again
 
 subclass UGraspComponent, override PostGiveGraspAbility to add ability set, input mapping, override PreClearGraspAbility to remove ability set, input mapping
