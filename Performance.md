@@ -2,3 +2,5 @@
 
 > [!TIP]
 > Grasp makes liberal use of `TRACE_CPUPROFILER_EVENT_SCOPE` so you can get meaningful results from an Unreal Insights Trace
+
+Grasp has little room to improve performance through it's overall design where general use is the goal. For your project-specific needs you might find areas you can save pennies (μs) by using Unreal Insights.
