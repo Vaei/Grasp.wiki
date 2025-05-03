@@ -5,6 +5,7 @@
 ## Grasp
 * [Overview](https://github.com/Vaei/Grasp/wiki/)
 * [How to Use](https://github.com/Vaei/Grasp/wiki/How-to-Use)
+* [Limitations](https://github.com/Vaei/Grasp/wiki/Limitations)
 
 ## Setup Guides
 * [Setup Guide](https://github.com/Vaei/Grasp/wiki/Setup-Guide)
