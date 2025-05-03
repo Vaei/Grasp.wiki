@@ -5,7 +5,7 @@
 > <br>It only becomes complex if you want to setup complex interaction systems and abilities with Grasp
 
 > [!WARNING]
-> The Setup Guide must be completed in order
+> The Setup Guide must be completed in the order provided
 
 # Foreword
 
