@@ -7,8 +7,10 @@
 * [How to Use](https://github.com/Vaei/Grasp/wiki/How-to-Use)
 * [Limitations](https://github.com/Vaei/Grasp/wiki/Limitations)
 
-## Setup Guides
+## Setup Guide
 * [Setup Guide](https://github.com/Vaei/Grasp/wiki/Setup-Guide)
+
+## Grasp Guides
 * [Ability Sets & Input Mappings](https://github.com/Vaei/Grasp/wiki/Ability-Sets-&-Input-Mappings)
 
 ## Technical
