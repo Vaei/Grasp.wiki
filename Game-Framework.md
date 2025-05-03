@@ -1,5 +1,7 @@
 # <img align="right" width=128, height=128 src="https://github.com/Vaei/Grasp/blob/main/Resources/Icon128.png">
 
+TODO
+
 > [!WARNING]
 > The Setup Guide must be completed in the order provided
 
@@ -18,6 +20,10 @@ Place only one of these inside your test level.
 
 Assign a `UGraspComponent` to your PlayerController.
 
+
+
+FORGET FOR LOGGING:
+
 During `On Possess` you should retrieve the `UAbilitySystemComponent` from it's source, and call `InitializeGrasp()`
 
 > [!TIP]
@@ -27,3 +33,10 @@ During `On Possess` you should retrieve the `UAbilitySystemComponent` from it's 
 
 For this tutorial we merely add a `Debug Key E`. Use `Get All Actors of Class` to find our single `BP_Interactable` from the test level.
 
+verbose log
+
+draw ability give
+
+common ability
+
+cardinal direction, 7th digit, cardinal montage
