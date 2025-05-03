@@ -17,6 +17,8 @@ For the purpose of this tutorial, we will make a single interactable and retriev
 
 ## Project Settings
 
+### Collision Profile
+
 When introducing Grasp to a project, the first step is always to open your Project Settings, setup your collision profile, and assign it to the `Grasp Developer Settings`. Then every Graspable Component that you add will be assigned this profile and saves you manually assigning it later.
 
 For this tutorial an *Object Channel* named `Grasp` that defaults to `Ignore` was created for the purpose of finding Graspable Components that we can _interact_ with. And a *Trace Channel* named `Interactable` that defaults to `Ignore` was created for the purpose of finding Graspable Components that we can _focus on_.
@@ -25,5 +27,24 @@ We will call our collision profile `Grasp` and set it to `Query Only`. It's enti
 
 ![image](https://github.com/user-attachments/assets/55047ddb-766c-45bb-9872-d35d962e8715)
 
+### Grasp Developer Settings
+
+Under the "Game" header, select `Grasp Developer Settings`
+
+![image](https://github.com/user-attachments/assets/b0cc1345-f15a-402e-bc7e-1089cb1d2af1)
+
+Assign your new profile to the `Grasp Default Collision Profile`
+
+![image](https://github.com/user-attachments/assets/7959b00a-6e9b-45fc-b1d1-e8bb8ec7010d)
+
 > [!TIP]
 > If you don't want to assign the entire profile, you could assign only the object type and optionally the channel it overlaps by changing `Grasp Default Collision Mode` to `Object Type` instead of `Profile` or `Disable` the behaviour entirely.
+
+### You're Not Done
+
+> [!CAUTION]
+> If you restart the editor your settings will be lost!
+
+You must click `Set As Default` and press `Yes` on every prompt that follows
+
+![image](https://github.com/user-attachments/assets/a8c834c7-3dc3-4432-b47d-2a8c93f1b7d6)
