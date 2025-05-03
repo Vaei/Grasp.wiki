@@ -11,8 +11,8 @@ Browse this Wiki using the sidebar to learn how to make use of Grasp.
 
 ## Difficulty Level
 > [!TIP]
-> Easy to Setup 😌
-> <br>Interaction Ability creation can be Intermediate to Advanced depending on your needs
+> **Intermediate** :triumph:
+> <br>Ability creation can be Intermediate to Advanced depending on your needs
 
 ## Minimum Engine Version
 
