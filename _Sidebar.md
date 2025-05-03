@@ -8,7 +8,7 @@
 * [Limitations](https://github.com/Vaei/Grasp/wiki/Limitations)
 
 ## Setup Guide
-* [Setup Guide](https://github.com/Vaei/Grasp/wiki/Setup-Guide)
+* [Project Setup](https://github.com/Vaei/Grasp/wiki/Project-Setup)
 
 ## Grasp Guides
 * [Ability Sets & Input Mappings](https://github.com/Vaei/Grasp/wiki/Ability-Sets-&-Input-Mappings)
