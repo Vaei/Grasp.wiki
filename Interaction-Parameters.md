@@ -15,6 +15,9 @@ The Ability that is used to interact with this data's owning GraspableComponent
 
 # Visualized Parameters
 
+> [!TIP]
+> You can hide Visualizers using `p.Grasp.Visualize 0`
+
 When you select any GraspableComponent it's interaction parameters will be visualized like so:
 
 ![image](https://github.com/user-attachments/assets/1b8121b8-5f3d-4561-9d4a-437c9d413857)
