@@ -21,3 +21,6 @@ However, the vast majority of games will not require this. As a general rule, yo
 
 Multiple targeting presets means you're running multiple traces every frame instead of only one, so whether that cost is worthwhile or not is a late-game optimization.
 
+# Customization Scanning
+
+TODO
