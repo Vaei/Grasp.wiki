@@ -18,3 +18,5 @@ Browse this Wiki using the sidebar to learn how to make use of Grasp.
 
 > [!Important]
 > Supports UE5.4+
+
+![image](https://github.com/user-attachments/assets/8fd23704-bd0d-48c6-85bd-cef23bd0b9b9)
