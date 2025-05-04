@@ -21,6 +21,8 @@ When you select any GraspableComponent it's interaction parameters will be visua
 
 Here is a breakdown of what each parameter represents:
 
+![image](https://github.com/user-attachments/assets/7c61852f-9307-4d44-9883-5df6fd4f3566)
+
 # Additional Parameters
 
 ## Normalized Grant Ability Distance
