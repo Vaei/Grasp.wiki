@@ -11,7 +11,7 @@
 * [Setup Guide](https://github.com/Vaei/Grasp/wiki/Setup-Guide)
 
 ## Grasp Guides
-* [Customizing Interaction](https://github.com/Vaei/Grasp/wiki/Customizing-Interaction)
+* [Interaction Parameters](https://github.com/Vaei/Grasp/wiki/Interaction-Parameters)
 * [Target Selection](https://github.com/Vaei/Grasp/wiki/Target-Selection)
 * [User Interface](https://github.com/Vaei/Grasp/wiki/User-Interface)
 * [Ability Nodes and Helpers](https://github.com/Vaei/Grasp/wiki/Ability-Nodes-&-Helpers)
