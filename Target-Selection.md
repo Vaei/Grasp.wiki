@@ -37,3 +37,5 @@ However, we do not grant anything _inside_ of this shape until we reach the % de
 Optionally you can enable `GrantAbilityDistance2D` if you want to ignore the vertical height for give ability checks.
 
 You can visualize give ability with `p.Grasp.GiveAbility.Debug 1`. While adjusting these properties you should have both debugging CVars enabled.
+
+![image](https://github.com/user-attachments/assets/f2d1a7ed-e2c4-4228-8220-16030e191b2e)
