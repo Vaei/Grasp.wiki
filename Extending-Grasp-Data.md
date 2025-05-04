@@ -2,6 +2,7 @@
 
 > [!IMPORTANT]
 > A lot of projects associate entire Ability Sets with interaction data
+> <br>This guide will focus on AbilitySets but you can use it for anything
 
 # Extending Grasp Data
 
