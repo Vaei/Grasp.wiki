@@ -17,7 +17,7 @@
 
 ## Misc Guides
 * [User Interface](https://github.com/Vaei/Grasp/wiki/User-Interface)
-* [Ability Sets](https://github.com/Vaei/Grasp/wiki/Ability-Sets)
+* [Extending Grasp Data](https://github.com/Vaei/Grasp/wiki/Extending-Grasp-Data)
 * [Pushing Local Input & UI](https://github.com/Vaei/Grasp/wiki/Pushing-Input-&-UI)
 
 ## Technical
