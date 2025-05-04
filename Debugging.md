@@ -4,7 +4,28 @@ TODO
 
 `Log LogGrasp Verbose`
 
+```lua
+LogGrasp: Verbose: [ Auth ] GraspScanTask::Activate
+LogGrasp: Verbose: [ Auth ] GraspScanTask::RequestGrasp: Trying to cache GraspComponent...
+LogGrasp: Verbose: [ Auth ] GraspScanTask::RequestGrasp: Retrieve controller from owner pawn
+LogGrasp: Verbose: [ Auth ] GraspScanTask::RequestGrasp: Found and cached GraspComponent: Grasp
+LogGrasp: Verbose: [ Auth ] GraspScanTask::RequestGrasp: Binding to OnPauseGrasp
+LogGrasp: Verbose: [ Auth ] GraspScanTask::RequestGrasp: Binding to OnRequestGrasp
+LogGrasp: Verbose: [ Auth ] GraspScanTask::RequestGrasp: No targeting presets. [SYSTEM WAIT]
+LogGrasp: Verbose: [ Auth ] GraspComponent::GraspTargetsReady: Granting ability GA_Interact_Door_C to GraspableSphere
+LogGrasp: Verbose: [ Auth ] GraspComponent::GraspTargetsReady: Granting ability GA_Interact_Sphere_C to GraspableSphere
+LogGrasp: Verbose: [ Auth ] GraspComponent::GraspTargetsReady: Granting ability GA_Interact_Box_C to GraspableBox
+```
+
 `Log LogGrasp VeryVerbose`
+
+```lua
+LogGrasp: VeryVerbose: [ Auth ] GraspScanTask::OnGraspComplete: Grasp.Interact
+LogGrasp: VeryVerbose: [ Auth ] GraspScanTask::OnGraspComplete: Broadcasting 5 results.
+LogGrasp: VeryVerbose: [ Auth ] GraspScanTask::RequestGrasp: MaxRate: 0.00
+LogGrasp: VeryVerbose: [ Auth ] GraspScanTask::RequestGrasp: TargetingPresets.Num(): 1
+LogGrasp: VeryVerbose: [ Auth ] GraspScanTask::RequestGrasp: Start async targeting for TargetingPresets[Grasp.Interact]: GraspTargeting
+```
 
 `p.Grasp.Selection.Debug 1` to see the give ability targeting
 
