@@ -1,9 +1,26 @@
 # <img align="right" width=128, height=128 src="https://github.com/Vaei/Grasp/blob/main/Resources/Icon128.png">
 
-TODO
+> [!IMPORTANT]
+> A lot of projects associate entire Ability Sets and Input Mappings with interaction data
 
-subclass UGraspData, add ability set props, input mapping props
+# Extending Grasp Data
 
-override UGraspComponent::GetGraspAbility() to return from ability set -- ability is a key that must never change during runtime, system cannot handle the key changing, consider always use index 0 and don't allow ability sets to change during runtime -- if must do this, endalltargetingrequests(), clearallgrantedgameplayabilities(true, true), then initializegrasp(asc) again
+You can subclass `UGraspData`, either in C++ or in Blueprint.
 
-subclass UGraspComponent, override PostGiveGraspAbility to add ability set, input mapping, override PreClearGraspAbility to remove ability set, input mapping
+If using Blueprint, you must create it as a blueprint and not a data asset. Add the properties you require, and then create a data asset from your new blueprint.
+
+# Application
+
+Grasp offers extension points when abilities are granted or cleared that you can hook into, to also grant your ability set or input mapping.
+
+Subclass `UGraspComponent` either in C++ or Blueprint.
+
+Override `PostGiveGraspAbility()` to respond to the ability being granted or `PreClearGraspAbility()` to respond to the ability being removed.
+
+# Ability Sets
+
+You don't have to continue using the `UGraspData::GraspAbility` if you have added ability sets. Override `UGraspData::GetGraspAbility()` and return index 0 of your ability set.
+
+> [!CAUTION]
+> The ability is used as a key and you should never change what is returning here during runtime
+> <br>There will be unintended consequences if you do
