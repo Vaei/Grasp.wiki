@@ -13,10 +13,12 @@
 ## Grasp Guides
 * [Interaction Parameters](https://github.com/Vaei/Grasp/wiki/Interaction-Parameters)
 * [Target Selection](https://github.com/Vaei/Grasp/wiki/Target-Selection)
-* [User Interface](https://github.com/Vaei/Grasp/wiki/User-Interface)
 * [Ability Nodes and Helpers](https://github.com/Vaei/Grasp/wiki/Ability-Nodes-&-Helpers)
+
+## Misc Guides
+* [User Interface](https://github.com/Vaei/Grasp/wiki/User-Interface)
 * [Ability Sets](https://github.com/Vaei/Grasp/wiki/Ability-Sets)
-* [Pushing Input & UI](https://github.com/Vaei/Grasp/wiki/Pushing-Input-&-UI)
+* [Pushing Local Input & UI](https://github.com/Vaei/Grasp/wiki/Pushing-Input-&-UI)
 
 ## Technical
 * [Debugging](https://github.com/Vaei/Grasp/wiki/Debugging)
