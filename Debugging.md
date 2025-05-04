@@ -1,8 +1,6 @@
 # <img align="right" width=128, height=128 src="https://github.com/Vaei/Grasp/blob/main/Resources/Icon128.png">
 
-TODO
-
-`Log LogGrasp Verbose`
+If you need to know what is going on under the hood with Grasp's scanning for GraspableComponents you can use `Log LogGrasp Verbose`
 
 ```lua
 LogGrasp: Verbose: [ Auth ] GraspScanTask::Activate
@@ -17,7 +15,7 @@ LogGrasp: Verbose: [ Auth ] GraspComponent::GraspTargetsReady: Granting ability 
 LogGrasp: Verbose: [ Auth ] GraspComponent::GraspTargetsReady: Granting ability GA_Interact_Box_C to GraspableBox
 ```
 
-`Log LogGrasp VeryVerbose`
+If you need the targeting information each update then you can use `Log LogGrasp VeryVerbose`
 
 ```lua
 LogGrasp: VeryVerbose: [ Auth ] GraspScanTask::OnGraspComplete: Grasp.Interact
