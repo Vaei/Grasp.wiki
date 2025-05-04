@@ -14,9 +14,9 @@
 * [Interaction Parameters](https://github.com/Vaei/Grasp/wiki/Interaction-Parameters)
 * [Target Selection](https://github.com/Vaei/Grasp/wiki/Target-Selection)
 * [Ability Nodes and Helpers](https://github.com/Vaei/Grasp/wiki/Ability-Nodes-&-Helpers)
+* [Extending Grasp Data](https://github.com/Vaei/Grasp/wiki/Extending-Grasp-Data)
 
 ## Misc Guides
-* [Extending Grasp Data](https://github.com/Vaei/Grasp/wiki/Extending-Grasp-Data)
 * [Pushing Local Input & UI](https://github.com/Vaei/Grasp/wiki/Pushing-Input-&-UI)
 
 ## Technical
