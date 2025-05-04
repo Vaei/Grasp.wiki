@@ -1,7 +1,9 @@
 # <img align="right" width=128, height=128 src="https://github.com/Vaei/Grasp/blob/main/Resources/Icon128.png">
 
 > [!IMPORTANT]
-> Read to learn what each of the GraspData Parameters do
+> Read this to learn what each of the GraspData Parameters do
+
+# Available Parameters
 
 As of version 1.0.0 these are the parameters available to GraspData.
 
