@@ -10,3 +10,4 @@ TODO
 
 `p.Grasp.GiveAbility.Debug 1` to see granted and granting abilities
 
+![image](https://github.com/user-attachments/assets/8e9950d7-5b74-4225-8110-45c4fd05220f)
