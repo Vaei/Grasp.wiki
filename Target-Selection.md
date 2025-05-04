@@ -34,4 +34,6 @@ Anything _outside_ of this shape will cause us to lose it's ability.
 
 However, we do not grant anything _inside_ of this shape until we reach the % defined by the GraspData's `NormalizedGrantAbilityDistance`. This prevents us from rapidly giving/clearing abilities as we repeatedly re-enter the scanning range, which has a cost associated.
 
+Optionally you can enable `GrantAbilityDistance2D` if you want to ignore the vertical height for give ability checks.
+
 You can visualize give ability with `p.Grasp.GiveAbility.Debug 1`. While adjusting these properties you should have both debugging CVars enabled.
