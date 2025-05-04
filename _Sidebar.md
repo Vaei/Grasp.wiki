@@ -12,7 +12,7 @@
 
 ## Grasp Guides
 * [Grasp Data](https://github.com/Vaei/Grasp/wiki/Grasp-Data)
-* [Selection Channels](https://github.com/Vaei/Grasp/wiki/Selection-Channels)
+* [Target Selection](https://github.com/Vaei/Grasp/wiki/Target-Selection)
 * [User Interface](https://github.com/Vaei/Grasp/wiki/User-Interface)
 * [Ability Nodes and Helpers](https://github.com/Vaei/Grasp/wiki/Ability-Nodes-&-Helpers)
 * [Ability Sets & Input Mappings](https://github.com/Vaei/Grasp/wiki/Ability-Sets-&-Input-Mappings)
