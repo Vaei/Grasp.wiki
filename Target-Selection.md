@@ -33,4 +33,5 @@ However, we do not grant anything _inside_ of this shape until we reach the % de
 
 You can visualize give ability with `p.Grasp.GiveAbility.Debug 1`. While adjusting these properties you should have both debugging CVars enabled.
 
-The goal is to have the ability be given, and then replicated, before we reach interaction range. This is because giving an ability is _not_ net predicted. You will want to adjust these values to suit your game's movement and also the general range of latency you intend to support, but for most use-cases the defaults will suit.
+> [!NOTE]
+> The goal is to have the ability be given, and then replicated, before we reach interaction range. This is because giving an ability is _not_ net predicted. You will want to adjust these values to suit your game's movement and also the general range of latency you intend to support, but for most use-cases the defaults will suit
