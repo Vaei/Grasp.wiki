@@ -7,7 +7,15 @@
 
 You can subclass `UGraspData`, either in C++ or in Blueprint.
 
-If using Blueprint, you must create it as a blueprint and not a data asset. Add the properties you require, and then create a data asset from your new blueprint.
+> [!NOTE]
+> If using Blueprint, you must create it as a blueprint and not a data asset
+> <br>Add the properties you require, and then create a data asset from your new blueprint
+
+![image](https://github.com/user-attachments/assets/732893be-9830-4cfc-8ad2-b28630e4e92a)
+
+![image](https://github.com/user-attachments/assets/4f8d8b23-5ca6-48e2-9302-3fd3f26956ce)
+
+![image](https://github.com/user-attachments/assets/edccb68d-8541-49e3-829a-3bad54696823)
 
 # Application
 
