@@ -23,6 +23,9 @@ Multiple targeting presets means you're running multiple traces every frame inst
 
 # Customizing Scanning
 
+> [!NOTE]
+> The goal is to have the ability be given, and then replicated, before we reach interaction range. This is because giving an ability is _not_ net predicted. You will want to adjust these values to suit your game's movement and also the general range of latency you intend to support, but for most use-cases the defaults will suit
+
 The GraspTargeting data assigned to your Grasp component's `DefaultTargetingPreset` can be visualized with `p.Grasp.Selection.Debug 1`
 
 Open up your preset. You can change the `Grasp Selection Shape` options to adjust this shape.
@@ -32,6 +35,3 @@ Anything _outside_ of this shape will cause us to lose it's ability.
 However, we do not grant anything _inside_ of this shape until we reach the % defined by the GraspData's `NormalizedGrantAbilityDistance`. This prevents us from rapidly giving/clearing abilities as we repeatedly re-enter the scanning range, which has a cost associated.
 
 You can visualize give ability with `p.Grasp.GiveAbility.Debug 1`. While adjusting these properties you should have both debugging CVars enabled.
-
-> [!NOTE]
-> The goal is to have the ability be given, and then replicated, before we reach interaction range. This is because giving an ability is _not_ net predicted. You will want to adjust these values to suit your game's movement and also the general range of latency you intend to support, but for most use-cases the defaults will suit
