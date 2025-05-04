@@ -7,8 +7,8 @@
 * [How to Use](https://github.com/Vaei/Grasp/wiki/How-to-Use)
 * [Limitations](https://github.com/Vaei/Grasp/wiki/Limitations)
 
-## Setup Guide
-* [Project Setup](https://github.com/Vaei/Grasp/wiki/Project-Setup)
+## Setup Guides
+* [Setup Guide](https://github.com/Vaei/Grasp/wiki/Setup-Guide)
 * [Game Framework](https://github.com/Vaei/Grasp/wiki/Game-Framework)
 
 ## Grasp Guides
