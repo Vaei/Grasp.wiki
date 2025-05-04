@@ -9,7 +9,6 @@
 
 ## Setup Guides
 * [Setup Guide](https://github.com/Vaei/Grasp/wiki/Setup-Guide)
-* [Game Framework](https://github.com/Vaei/Grasp/wiki/Game-Framework)
 
 ## Grasp Guides
 * [Ability Sets & Input Mappings](https://github.com/Vaei/Grasp/wiki/Ability-Sets-&-Input-Mappings)
