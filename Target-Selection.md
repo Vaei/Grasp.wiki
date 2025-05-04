@@ -21,6 +21,10 @@ However, the vast majority of games will not require this. As a general rule, yo
 
 Multiple targeting presets means you're running multiple traces every frame instead of only one, so whether that cost is worthwhile or not is a late-game optimization.
 
+## Runtime Targeting Preset Changes
+
+You can optionally subclass `UGraspComponent` and override `GetTargetingPresets()` to return anything other than the `DefaultTargetingPresets`.
+
 # Customizing Scanning
 
 > [!NOTE]
