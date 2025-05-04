@@ -1,7 +1,8 @@
 # <img align="right" width=128, height=128 src="https://github.com/Vaei/Grasp/blob/main/Resources/Icon128.png">
 
 > [!IMPORTANT]
-> Target Selection is used to find nearby Graspable Components
+> Target Selection is used to find nearby Graspable Components which then give us their abilities
+> <br>Their abilities define what happens when we interact with them
 > <br>This is performed only on Authority (Server-only if multiplayer)
 
 A Graspable Component is any component that we can interact with. They contain `UGraspData` that contains a gameplay ability.
