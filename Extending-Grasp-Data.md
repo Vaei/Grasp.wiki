@@ -1,8 +1,8 @@
 # <img align="right" width=128, height=128 src="https://github.com/Vaei/Grasp/blob/main/Resources/Icon128.png">
 
 > [!IMPORTANT]
-> A lot of projects associate entire Ability Sets with interaction data
-> <br>This guide will focus on AbilitySets but you can use it for anything
+> GraspData is held by any GraspableComponent to define how interaction occurs
+> <br>You can add your own parameters and access them too by following this guide
 
 # Accessing Grasp Data
 
@@ -26,7 +26,10 @@ You can subclass `UGraspData`, either in C++ or in Blueprint.
 
 # Application
 
-Grasp offers extension points when abilities are granted or cleared that you can hook into, to also grant your ability set or similar.
+Grasp offers extension points when abilities are granted or cleared that you can hook into, e.g. to grant an ability set or similar.
+
+> [!NOTE]
+> This is only available on Authority
 
 Subclass `UGraspComponent` either in C++ or Blueprint.
 
@@ -39,5 +42,5 @@ There is also `PostGiveCommonGraspAbility()` if you require it. `PostGiveGraspAb
 You don't have to continue using the `UGraspData::GraspAbility` if you have added ability sets. Override `UGraspData::GetGraspAbility()` and return index 0 of your ability set.
 
 > [!CAUTION]
-> The ability is used as a key and you should never change what is returning here during runtime
+> The ability is used as a TMap key and you should never change what is returning here during runtime
 > <br>There will be unintended consequences if you do
