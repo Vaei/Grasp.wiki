@@ -22,11 +22,21 @@ _Not an exhaustive list_
 
 `FindGraspComponentForActor()` will attempt to find a PlayerController from the given actor, then retrieve the `UGraspComponent` from it. There are similar matching functions if you know the type beyond it being an Actor.
 
+![image](https://github.com/user-attachments/assets/6d76e787-75e8-42e3-af7b-869e8c8de260)
+
 `FlushServerMoves()` and `FlushServerMovesForActor()` will consume and clear any CMC `PendingMove`, a very common action we require when doing anything that affects movement, otherwise CMC's move combining can cause us to teleport or de-sync.
+
+![image](https://github.com/user-attachments/assets/f380671e-7153-4513-9b41-af332b7e7c5c)
 
 `IsWithinInteractAngle()`, `CanInteractWith()`, and many similar functions for testing against our `UGraspData` parameters
 
+![image](https://github.com/user-attachments/assets/58191de2-f1ed-4d45-8d39-2d6df8fbbd98)
+
 `GetScreenPositionForGraspableComponent()` is useful for positioning a UI screen space widget over a world space component.
+
+![image](https://github.com/user-attachments/assets/7f61c370-01ab-4d5a-bcfe-6f95f03058f1)
+
+![image](https://github.com/user-attachments/assets/fa6248d2-dd53-44d5-85aa-e227f4b4634a)
 
 # Ability Tasks
 
