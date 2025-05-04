@@ -2,6 +2,7 @@
 
 > [!IMPORTANT]
 > Target Selection is used to find nearby Graspable Components
+> <br>This is performed only on Authority (Server-only if multiplayer)
 
 A Graspable Component is any component that we can interact with. They contain `UGraspData` that contains a gameplay ability.
 
