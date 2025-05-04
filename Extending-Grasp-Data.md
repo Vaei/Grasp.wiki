@@ -4,6 +4,12 @@
 > A lot of projects associate entire Ability Sets with interaction data
 > <br>This guide will focus on AbilitySets but you can use it for anything
 
+# Accessing Grasp Data
+
+If you have access to the GraspableComponent that you are interacting with, or want to interact with, you can always retrieve the data, including your own custom data like so:
+
+![image](https://github.com/user-attachments/assets/98f8158b-4d33-4a0e-bc70-1cb2cd73b636)
+
 # Extending Grasp Data
 
 You can subclass `UGraspData`, either in C++ or in Blueprint.
