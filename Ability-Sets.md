@@ -25,6 +25,8 @@ Subclass `UGraspComponent` either in C++ or Blueprint.
 
 Override `PostGiveGraspAbility()` to respond to the ability being granted or `PreClearGraspAbility()` to respond to the ability being removed.
 
+There is also `PostGiveCommonGraspAbility()` if you require it. `PostGiveGraspAbility()` will not trigger off granting common abilities.
+
 # Ability Sets
 
 You don't have to continue using the `UGraspData::GraspAbility` if you have added ability sets. Override `UGraspData::GetGraspAbility()` and return index 0 of your ability set.
