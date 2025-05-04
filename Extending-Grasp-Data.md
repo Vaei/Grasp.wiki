@@ -43,4 +43,4 @@ You don't have to continue using the `UGraspData::GraspAbility` if you have adde
 
 > [!CAUTION]
 > The ability is used as a TMap key and you should never change what is returning here during runtime
-> <br>There will be unintended consequences if you do
+> <br>There will be unintended consequences if you do, as this is not supported
