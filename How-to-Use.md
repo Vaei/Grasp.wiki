@@ -15,8 +15,8 @@
 
 Download the version that corresponds to the engine version you are using.
 
-[Download for 5.5](TODO) or 
-[Download for 5.4](TODO)
+[Download for 5.5](https://drive.google.com/file/d/1h5GD0-KeJfjPNOHS0yDFKIekc8bMFQ3T/view?usp=sharing) or 
+[Download for 5.4](https://drive.google.com/file/d/1eA3c1vkbAr4ls2yTHyldj5S_saNBMimH/view?usp=sharing)
 
 Create a `Plugins` folder in your project directory, or you can create it in your Engine's `Plugins\Marketplace` folder if you would prefer to install to the engine instead. Extract the plugin from the zip file into this folder.
 
