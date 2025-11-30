@@ -28,9 +28,6 @@ When you load your project, open the Plugins window ( `Edit` ➜ `Plugins` ), an
 > This is the recommended method
 > <br>The plugin needs to be added to your project, and not the engine
 
-> [!WARNING]
-> Do not download as a zip, or you will not receive content
-
 > [!CAUTION]
 > Your project will need to be compiled, so it needs to be a code project
 
