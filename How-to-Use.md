@@ -10,13 +10,12 @@
 > <br>These are available for Win64 only
 
 > [!NOTE]
-> Only the 2 most recent engine versions are included
+> Only the most recent engine version is included
 > <br>Pre-Compiled binaries may be delayed, for the quickest access to latest release, use `git clone`
 
 Download the version that corresponds to the engine version you are using.
 
-[Download for 5.7](https://drive.google.com/file/d/1I_HzsSI_s7eQJHZAS3yfZqgLEixJanW7/view?usp=drive_link) or 
-[Download for 5.6](https://drive.google.com/file/d/1O3s1IvZaqZvPHgQUGY1XDLlZ2sax1taN/view?usp=drive_link)
+[Download for 5.7](https://drive.google.com/file/d/1I_HzsSI_s7eQJHZAS3yfZqgLEixJanW7/view?usp=drive_link)
 
 Create a `Plugins` folder in your project directory, or you can create it in your Engine's `Plugins\Marketplace` folder if you would prefer to install to the engine instead. Extract the plugin from the zip file into this folder.
 
