@@ -15,7 +15,7 @@
 * [Target Selection](https://github.com/Vaei/Grasp/wiki/Target-Selection)
 * [Ability Nodes and Helpers](https://github.com/Vaei/Grasp/wiki/Ability-Nodes-&-Helpers)
 * [Extending Grasp Data](https://github.com/Vaei/Grasp/wiki/Extending-Grasp-Data)
-* [AI Find Graspables](https://github.com/Vaei/Grasp/wiki/AI-Find-Graspables)
+* [AI Support](https://github.com/Vaei/Grasp/wiki/AI-Support)
 
 ## Misc Guides
 * [Pushing Local Input & UI](https://github.com/Vaei/Grasp/wiki/Pushing-Input-&-UI)
