@@ -7,6 +7,10 @@
 
 _Requires Grasp version >=1.4.0_
 
+# Graspable Angle and Distance
+
+To find a location for the NPC to move to so that they can interact based on the angle and distance assigned to the GraspData, you can use `UGraspStatics::GetInteractionLocationForGraspable()`
+
 # Finding Graspables
 
 The subsystem provides several search methods depending on your use case.
