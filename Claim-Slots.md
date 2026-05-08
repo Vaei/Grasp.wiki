@@ -151,3 +151,227 @@ If your project supports multiple hosts and a pawn could be inside several at on
   - `IGraspClaimHost`
   - `UGraspClaimStatics`
 - `Private/GraspClaim.cpp`
+
+# Vehicle Zone Example (ABattleship)
+
+A moving vehicle that owns many graspables (levers, ropes, rudder, ...) and is shared by many players concurrently. The ship is its own claim host. Replication relevancy follows the actor, so passengers and nearby boats see each other's claims while distant players don't pay for state they can't act on.
+
+## Battleship.h
+
+```cpp
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Pawn.h"
+#include "GraspClaim.h"
+#include "Battleship.generated.h"
+
+class UStaticMeshComponent;
+class UGraspableSphereComponent;
+
+UCLASS()
+class ABattleship
+    : public APawn
+    , public IGraspClaimHost
+{
+    GENERATED_BODY()
+
+public:
+    ABattleship();
+
+    // IGraspClaimHost
+    virtual FGraspClaimArray* GetGraspClaimArray() override { return &Claims; }
+    virtual const FGraspClaimArray* GetGraspClaimArray() const override { return &Claims; }
+
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
+private:
+    UPROPERTY(Replicated)
+    FGraspClaimArray Claims;
+};
+```
+
+## Battleship.cpp
+
+```cpp
+#include "Battleship.h"
+
+#include "Components/StaticMeshComponent.h"
+#include "GraspableSphereComponent.h"
+#include "Net/UnrealNetwork.h"
+
+ABattleship::ABattleship()
+{
+    bReplicates = true;
+    SetReplicatingMovement(true);
+}
+
+void ABattleship::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+    DOREPLIFETIME(ABattleship, Claims);
+}
+```
+
+That's the entire host. The Grasp ability does the actual claim and release on the server side of its activation:
+
+```cpp
+// Inside your UGameplayAbility subclass, on the authority side of ActivateAbility.
+UPrimitiveComponent* Graspable = /* the component the ability was triggered on */;
+AActor* OwnerActor = Graspable->GetOwner();                        // ABattleship
+IGraspClaimHost* ClaimHost = Cast<IGraspClaimHost>(OwnerActor);
+
+if (ClaimHost && HasAuthority(&CurrentActivationInfo))
+{
+    const bool bClaimed = UGraspClaimStatics::TryClaimSlot(
+        *ClaimHost->GetGraspClaimArray(), OwnerActor, Graspable->GetFName(), SlotIndex);
+
+    if (!bClaimed)
+    {
+        K2_EndAbility();   // Slot already taken; predicted activation rolls back on the client.
+        return;
+    }
+}
+
+// ... and on EndAbility / cancel (authority side):
+UGraspClaimStatics::ReleaseSlot(
+    *ClaimHost->GetGraspClaimArray(), OwnerActor, Graspable->GetFName(), SlotIndex);
+```
+
+> [!TIP]
+> Two players racing for the same wheel resolve naturally: both abilities activate locally with prediction, both arrive on the server in some order, and `TryClaimSlot` returns `false` for the loser
+> <br>The loser ends the ability on authority; the predicted activation rolls back on their client and the replicated array shows the slot now taken by the winner
+
+# Sparse Grid Zone Example
+
+A static placed actor that hosts claim state for graspables it doesn't own. Useful for sparse-grid worlds: bake one zone actor per occupied cell and replicate only that cell's claim state to players inside it. Because `Owner != Host`, you must hook `OnDestroyed` to drop entries when a graspable's actor goes away.
+
+## SparseGridZone.h
+
+```cpp
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "GraspClaim.h"
+#include "SparseGridZone.generated.h"
+
+class UBoxComponent;
+
+UCLASS()
+class ASparseGridZone
+    : public AActor
+    , public IGraspClaimHost
+{
+    GENERATED_BODY()
+
+public:
+    ASparseGridZone();
+
+    // IGraspClaimHost
+    virtual FGraspClaimArray* GetGraspClaimArray() override { return &Claims; }
+    virtual const FGraspClaimArray* GetGraspClaimArray() const override { return &Claims; }
+
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
+    /** Server-only. Record a claim for a graspable inside this cell. */
+    bool TryClaim(AActor* GraspableOwner, FName ComponentName, uint8 SlotIndex);
+
+    /** Server-only. Release a slot previously claimed via TryClaim. */
+    void Release(AActor* GraspableOwner, FName ComponentName, uint8 SlotIndex);
+
+protected:
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Grid")
+    TObjectPtr<UBoxComponent> Bounds;
+
+    UFUNCTION()
+    void HandleOwnerDestroyed(AActor* DestroyedOwner);
+
+private:
+    void EnsureOwnerWatched(AActor* GraspableOwner);
+
+    /** Owners we've already wired OnDestroyed on. Prevents binding the same delegate twice. */
+    UPROPERTY(Transient)
+    TSet<TObjectPtr<AActor>> WatchedOwners;
+
+    UPROPERTY(Replicated)
+    FGraspClaimArray Claims;
+};
+```
+
+## SparseGridZone.cpp
+
+```cpp
+#include "SparseGridZone.h"
+
+#include "Components/BoxComponent.h"
+#include "Net/UnrealNetwork.h"
+
+ASparseGridZone::ASparseGridZone()
+{
+    bReplicates = true;
+    SetReplicateMovement(false);
+    PrimaryActorTick.bCanEverTick = false;
+
+    Bounds = CreateDefaultSubobject<UBoxComponent>(TEXT("Bounds"));
+    SetRootComponent(Bounds);
+    Bounds->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+}
+
+void ASparseGridZone::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+    DOREPLIFETIME(ASparseGridZone, Claims);
+}
+
+bool ASparseGridZone::TryClaim(AActor* GraspableOwner, FName ComponentName, uint8 SlotIndex)
+{
+    if (!HasAuthority() || !GraspableOwner || ComponentName.IsNone())
+    {
+        return false;
+    }
+    if (UGraspClaimStatics::TryClaimSlot(Claims, GraspableOwner, ComponentName, SlotIndex))
+    {
+        EnsureOwnerWatched(GraspableOwner);
+        return true;
+    }
+    return false;
+}
+
+void ASparseGridZone::Release(AActor* GraspableOwner, FName ComponentName, uint8 SlotIndex)
+{
+    if (!HasAuthority())
+    {
+        return;
+    }
+    UGraspClaimStatics::ReleaseSlot(Claims, GraspableOwner, ComponentName, SlotIndex);
+}
+
+void ASparseGridZone::EnsureOwnerWatched(AActor* GraspableOwner)
+{
+    if (!GraspableOwner || WatchedOwners.Contains(GraspableOwner))
+    {
+        return;
+    }
+    GraspableOwner->OnDestroyed.AddDynamic(this, &ASparseGridZone::HandleOwnerDestroyed);
+    WatchedOwners.Add(GraspableOwner);
+}
+
+void ASparseGridZone::HandleOwnerDestroyed(AActor* DestroyedOwner)
+{
+    if (!DestroyedOwner)
+    {
+        return;
+    }
+    WatchedOwners.Remove(DestroyedOwner);
+    UGraspClaimStatics::RemoveOwnerEntries(Claims, DestroyedOwner);
+}
+```
+
+> [!TIP]
+> Multiple grid cells overlapping the same pawn? Pick one before calling `TryClaim`
+> <br>A common rule is "the cell whose bounds most tightly contain the graspable wins"; resolve in your project subsystem and forward the chosen `ASparseGridZone*` to the call site
+
+> [!CAUTION]
+> When a graspable's owning actor is streamed out (not destroyed), `OnDestroyed` does not fire
+> <br>Options if your project uses World Partition or similar streaming: set `bIsSpatiallyLoaded = false` on the graspable's owning actor so it never unloads, hook your streaming-out callback to call `RemoveOwnerEntries`, or run `RemoveStaleEntries` on a low-frequency timer as a safety net
