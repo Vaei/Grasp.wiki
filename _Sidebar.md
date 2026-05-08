@@ -16,6 +16,7 @@
 * [Ability Nodes and Helpers](https://github.com/Vaei/Grasp/wiki/Ability-Nodes-&-Helpers)
 * [Extending Grasp Data](https://github.com/Vaei/Grasp/wiki/Extending-Grasp-Data)
 * [AI Support](https://github.com/Vaei/Grasp/wiki/AI-Support)
+* [Claim Hosts](https://github.com/Vaei/Grasp/wiki/Claim-Hosts)
 
 ## Misc Guides
 * [Pushing Local Input & UI](https://github.com/Vaei/Grasp/wiki/Pushing-Input-&-UI)
